@@ -4,16 +4,43 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <style>
+        h6 {
+        font-size: 15px
+        }
         .h2-text {
-        color: orange
+        color: green
+        }
+        .h6-text {
+        color: purple
+        }
+        #h1-text {
+        font-size: 70 px
+        }
+        div.python > a {
+        color: red
+        }
+        ul li {
+        color: pink
+        }
+        input[type="text"] {
+        background-color: yellow
+        }
+        a:hover {
+        color: green
+        }
+        input[type="text"]:hover {
+        background-color: orange
+        }
+        li::marker {
+        color: red
         }
     </style>
 </head>
 <body>
-<div>
+<div class="typescript">
     <h1 id="h1-text">H1 text</h1>
     <h2 class="h2-text">H2 text</h2>
-    <h6 class="h2-text">H6 text</h6>
+    <h6 class="h2-text h6-text">H6 text</h6>
     <p>При схеме «Доставка от продавца (DBS)» вы самостоятельно управляете заказами: храните
         товары на своём складе, <span style="color: green">обрабатываете,</span> собираете и доставляете их.</p>
     <a href="https://www.gismeteo.ru/weather-moscow-4368/10-days/" target="_blank">TypeScript</a>
@@ -56,6 +83,10 @@
         </tr>
         </tbody>
     </table>
+</div>
+<div class="python">
+    <a href="https://www.gismeteo.ru/weather-moscow-4368/10-days/" target="_blank">Python</a>
+    <h2 class="h2-text">H2 text</h2>
 </div>
 </body>
 </html>
