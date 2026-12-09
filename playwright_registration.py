@@ -1,7 +1,5 @@
 from playwright.sync_api import sync_playwright, expect
 
-from playwright_authorization import password_input
-
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(headless=False)
     page = browser.new_page()
@@ -23,4 +21,7 @@ with sync_playwright() as playwright:
     expect(page).to_have_url("https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/dashboard")
 
     dashboard_title = page.get_by_test_id('dashboard-toolbar-title-text')
+    expect(dashboard_title).to_be_visible()
     expect(dashboard_title).to_have_text('Dashboard')
+
+    page.wait_for_timeout(6000)
