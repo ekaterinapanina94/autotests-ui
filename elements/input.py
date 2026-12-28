@@ -1,5 +1,5 @@
 from elements.base_element import BaseElement
-from playwright.sync_api import expect
+from playwright.sync_api import expect, Locator
 
 
 class Input(BaseElement):
@@ -12,4 +12,4 @@ class Input(BaseElement):
 
     def check_have_value(self, value: str, **kwargs):
         locator = self.get_locator(**kwargs)
-        expect(locator).to_have_text(value)
+        expect(locator).to_have_value(value)

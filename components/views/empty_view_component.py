@@ -1,20 +1,22 @@
 from components.base_component import BaseComponent
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
+from elements.icon import Icon
+from elements.text import Text
 
 
 class EmptyViewComponent(BaseComponent):
-    def __init__(self, page: Page, identifier: str):
+    def __init__(self, page: Page):
         super().__init__(page)
 
-        self.icon = page.get_by_test_id(f'{identifier}-empty-view-icon')
-        self.title = page.get_by_test_id(f'{identifier}-empty-view-title-text')
-        self.description = page.get_by_test_id(f'{identifier}-empty-view-description-text')
+        self.icon = Icon(page, '{identifier}-empty-view-icon', name='Icon')
+        self.title = Text(page, '{identifier}-empty-view-title-text', name='Title')
+        self.description = Text(page, '{identifier}-empty-view-description-text', name='Description')
 
-    def check_visible(self, title: str, description: str):
-        expect(self.icon).to_be_visible()
+    def check_visible(self, title: str, description: str, identifier: str):
+        self.icon.check_visible(identifier=identifier)
 
-        expect(self.title).to_be_visible()
-        expect(self.title).to_have_text(title)
+        self.title.check_visible(identifier=identifier)
+        self.title.check_have_text(title, identifier=identifier)
 
-        expect(self.description).to_be_visible()
-        expect(self.description).to_have_text(description)
+        self.description.check_visible(identifier=identifier)
+        self.description.check_have_text(description, identifier=identifier)

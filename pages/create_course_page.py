@@ -18,11 +18,12 @@ class CreateCoursePage(BasePage):
         self.create_course_form = CreateCourseExerciseFormComponent(page)
         self.create_course_toolbar = CreateCourseToolBarViewComponent(page)
         self.create_course_exercises_toolbar = CreateCourseExercisesToolbarViewComponent(page)
-        self.image_upload_widget = ImageUploadWidgetComponent(page, identifier='create-course-preview')
-        self.exercises_empty_view = EmptyViewComponent(page, 'create-course-exercises', )
+        self.image_upload_widget = ImageUploadWidgetComponent(page)
+        self.exercises_empty_view = EmptyViewComponent(page)
 
     def check_visible_exercises_empty_view(self):
         self.exercises_empty_view.check_visible(
             title='There is no exercises',
-            description='Click on "Create exercise" button to create new exercise'
+            description='Click on "Create exercise" button to create new exercise',
+            identifier='create-course-exercises'
         )
